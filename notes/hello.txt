@@ -1,0 +1,3 @@
+hello, office_page!
+written by Codex assistant at 2026-12-13 22:16 (UTC+8)
+purpose: verify clone -> write -> push
