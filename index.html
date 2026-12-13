@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>云间工作室 · 让办公更轻盈</title>
+<meta name="description" content="云间工作室 —— 专注企业数字化办公的一站式服务商，提供协同办公、流程自动化与数据洞察。" />
+<style>
+  :root {
+    --ink: #101828;
+    --muted: #5b6478;
+    --line: #e6e8ee;
+    --brand: #2f6bff;
+    --brand-2: #7c5cff;
+    --bg: #ffffff;
+    --soft: #f6f8fc;
+    --radius: 16px;
+    --shadow: 0 18px 40px -20px rgba(16, 24, 40, .35);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { width: min(1120px, 92vw); margin: 0 auto; }
+
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255, 255, 255, .82);
+    backdrop-filter: saturate(180%) blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .3px; }
+  .logo-mark {
+    width: 32px; height: 32px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--brand), var(--brand-2));
+    box-shadow: 0 8px 18px -8px rgba(47, 107, 255, .8);
+  }
+  .nav-links { display: flex; gap: 30px; font-size: 15px; color: var(--muted); }
+  .nav-links a:hover { color: var(--ink); }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 11px 20px; border-radius: 999px; font-weight: 600; font-size: 15px;
+    border: 1px solid transparent; cursor: pointer; transition: .2s ease;
+  }
+  .btn-primary { background: var(--ink); color: #fff; }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
+  .btn-ghost { border-color: var(--line); color: var(--ink); background: #fff; }
+  .btn-ghost:hover { border-color: #c9cfdd; }
+
+  .hero { padding: 88px 0 72px; background:
+    radial-gradient(900px 420px at 78% -8%, rgba(124, 92, 255, .16), transparent 60%),
+    radial-gradient(700px 380px at 8% 0%, rgba(47, 107, 255, .14), transparent 60%);
+  }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 600; color: var(--brand);
+    background: rgba(47, 107, 255, .08); border: 1px solid rgba(47, 107, 255, .18);
+    padding: 6px 14px; border-radius: 999px;
+  }
+  h1 { font-size: clamp(34px, 4.4vw, 54px); line-height: 1.12; letter-spacing: -1px; margin: 20px 0 18px; }
+  h1 .grad {
+    background: linear-gradient(100deg, var(--brand), var(--brand-2));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .lead { font-size: 18px; color: var(--muted); max-width: 30em; }
+  .hero-actions { display: flex; gap: 14px; margin-top: 32px; flex-wrap: wrap; }
+  .stats { display: flex; gap: 40px; margin-top: 44px; }
+  .stats b { display: block; font-size: 26px; letter-spacing: -.5px; }
+  .stats span { font-size: 13px; color: var(--muted); }
+
+  .panel {
+    background: #fff; border: 1px solid var(--line); border-radius: 22px;
+    padding: 22px; box-shadow: var(--shadow);
+  }
+  .panel-head { display: flex; gap: 8px; margin-bottom: 18px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: #e3e7f0; }
+  .dot:nth-child(1) { background: #ff6159; } .dot:nth-child(2) { background: #ffbd2e; } .dot:nth-child(3) { background: #28c840; }
+  .task { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; background: var(--soft); margin-bottom: 10px; font-size: 14px; }
+  .task .check {
+    width: 20px; height: 20px; border-radius: 6px; flex: none;
+    display: grid; place-items: center; color: #fff; font-size: 12px;
+    background: linear-gradient(135deg, var(--brand), var(--brand-2));
+  }
+  .task.pending .check { background: #fff; border: 2px solid #d6dbe7; }
+  .task .meta { margin-left: auto; font-size: 12px; color: var(--muted); }
+  .bar { height: 8px; border-radius: 99px; background: #eef1f7; overflow: hidden; margin: 6px 0 4px; }
+  .bar > i { display: block; height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, var(--brand), var(--brand-2)); }
+  .bar-label { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+
+  section { padding: 80px 0; }
+  .sec-head { text-align: center; max-width: 640px; margin: 0 auto 52px; }
+  .sec-head h2 { font-size: clamp(26px, 3vw, 36px); letter-spacing: -.6px; margin: 0 0 12px; }
+  .sec-head p { color: var(--muted); margin: 0; }
+
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .card {
+    border: 1px solid var(--line); border-radius: var(--radius); padding: 28px 26px;
+    background: #fff; transition: .2s ease;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: #d7dcea; }
+  .icon {
+    width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center;
+    font-size: 22px; background: rgba(47, 107, 255, .1); margin-bottom: 18px;
+  }
+  .card h3 { margin: 0 0 8px; font-size: 18px; }
+  .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+
+  .feature { background: var(--soft); }
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; counter-reset: step; }
+  .step { padding: 26px 22px; background: #fff; border-radius: var(--radius); border: 1px solid var(--line); }
+  .step .num {
+    font-size: 13px; font-weight: 700; color: var(--brand);
+  }
+  .step h4 { margin: 10px 0 6px; font-size: 16px; }
+  .step p { margin: 0; font-size: 14px; color: var(--muted); }
+
+  .cta {
+    background: linear-gradient(120deg, #101828, #1d2a53 60%, #33246b);
+    color: #fff; border-radius: 26px; padding: 60px 48px; text-align: center;
+    overflow: hidden; position: relative;
+  }
+  .cta::after {
+    content: ""; position: absolute; inset: auto -80px -140px auto; width: 320px; height: 320px;
+    border-radius: 50%; background: radial-gradient(circle, rgba(124, 92, 255, .55), transparent 70%);
+  }
+  .cta h2 { font-size: clamp(26px, 3vw, 38px); margin: 0 0 12px; letter-spacing: -.6px; }
+  .cta p { color: rgba(255,255,255,.72); margin: 0 0 28px; }
+  .cta .btn-primary { background: #fff; color: var(--ink); }
+
+  footer { border-top: 1px solid var(--line); padding: 40px 0; color: var(--muted); font-size: 14px; }
+  .foot { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: center; }
+  .foot nav { display: flex; gap: 24px; }
+  .foot a:hover { color: var(--ink); }
+
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .cards { grid-template-columns: 1fr 1fr; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 560px) {
+    .cards, .steps { grid-template-columns: 1fr; }
+    .stats { gap: 24px; flex-wrap: wrap; }
+    .cta { padding: 44px 24px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top"><span class="logo-mark"></span>云间工作室</a>
+    <nav class="nav-links">
+      <a href="#services">服务</a>
+      <a href="#process">流程</a>
+      <a href="#contact">联系</a>
+    </nav>
+    <a class="btn btn-primary" href="#contact">预约演示</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">● 企业数字化 · 一站式办公</span>
+        <h1>让每一次协作<br /><span class="grad">都轻盈而有序</span></h1>
+        <p class="lead">云间工作室专注为企业搭建协同办公与流程自动化平台，把重复劳动交给系统，让团队专注真正重要的创造。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">免费咨询 →</a>
+          <a class="btn btn-ghost" href="#services">了解服务</a>
+        </div>
+        <div class="stats">
+          <div><b>320+</b><span>服务企业</span></div>
+          <div><b>98%</b><span>客户续约率</span></div>
+          <div><b>7×12h</b><span>专属支持</span></div>
+        </div>
+      </div>
+      <div class="panel" aria-hidden="true">
+        <div class="panel-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+        <div class="task"><span class="check">✓</span> 合同审批已提交 <span class="meta">10:24</span></div>
+        <div class="task"><span class="check">✓</span> 月度报表自动归档 <span class="meta">10:31</span></div>
+        <div class="task pending"><span class="check"></span> 跨部门协作待处理 <span class="meta">进行中</span></div>
+        <div style="margin-top:22px">
+          <div class="bar-label"><span>自动化流程覆盖</span><span>76%</span></div>
+          <div class="bar"><i style="width:76%"></i></div>
+        </div>
+        <div style="margin-top:16px">
+          <div class="bar-label"><span>本周节省工时</span><span>32.5h</span></div>
+          <div class="bar"><i style="width:58%"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>从工具到方法，覆盖办公全链路</h2>
+        <p>我们把散落的工具与流程整合成一套可复用的办公体系。</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="icon">🗂️</div>
+          <h3>协同办公</h3>
+          <p>统一文档、任务与消息入口，让信息在一处沉淀，减少来回切换与重复沟通。</p>
+        </article>
+        <article class="card">
+          <div class="icon">⚙️</div>
+          <h3>流程自动化</h3>
+          <p>把审批、报销、用印等高频流程配置为自动化链路，规则清晰、进度可追溯。</p>
+        </article>
+        <article class="card">
+          <div class="icon">📊</div>
+          <h3>数据洞察</h3>
+          <p>自动汇总经营与协作数据，生成可视化看板，为管理决策提供实时依据。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="process" class="feature">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>四步落地，平稳过渡</h2>
+        <p>不打断现有业务节奏，从诊断到推广逐步推进。</p>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="num">STEP 01</div><h4>现状诊断</h4><p>梳理协作链路与痛点，明确优先级。</p></div>
+        <div class="step"><div class="num">STEP 02</div><h4>方案设计</h4><p>匹配工具与流程，给出可执行的路线图。</p></div>
+        <div class="step"><div class="num">STEP 03</div><h4>分批上线</h4><p>小范围试点验证，快速迭代调整。</p></div>
+        <div class="step"><div class="num">STEP 04</div><h4>培训推广</h4><p>陪伴式培训，让团队真正用起来。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="cta">
+        <h2>准备好让办公轻一点了吗？</h2>
+        <p>留下需求，我们会在一个工作日内与你联系。</p>
+        <a class="btn btn-primary" href="#contact">联系我们</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 云间工作室 · 让办公更轻盈</span>
+    <nav>
+      <a href="#services">服务</a>
+      <a href="#process">流程</a>
+      <a href="#contact">联系</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.bar > i').forEach(function (bar) {
+    var target = bar.style.width;
+    bar.style.width = '0';
+    requestAnimationFrame(function () {
+      bar.style.transition = 'width 1.2s cubic-bezier(.2,.8,.2,1)';
+      requestAnimationFrame(function () { bar.style.width = target; });
+    });
+  });
+</script>
+</body>
+</html>
